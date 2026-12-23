@@ -1,6 +1,6 @@
 = Wicket autoconfiguration with Spring Boot
 
-Current release version:
+Versions:
 
 * 6.0.0-SNAPSHOT - http://wicket.apache.org/[Wicket 11.1] with Spring Boot 4.0.x (requires Java 21)
 * 5.0.x - http://wicket.apache.org/[Wicket 10.8] with Spring Boot 4.0.x
