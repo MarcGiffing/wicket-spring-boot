@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.giffing.wicket.spring.boot.starter</groupId>
 	<artifactId>wicket-spring-boot-starter-parent</artifactId>
-	<version>5.0.0</version>
+	<version>6.0.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
 	<name>Wicket Spring Boot Starter Parent</name>
@@ -36,7 +36,7 @@
 	<scm>
 		<url>https://github.com/MarcGiffing/wicket-spring-boot/</url>
 		<connection>scm:git:https://github.com/MarcGiffing/wicket-spring-boot.git</connection>
-		<tag>wicket-spring-boot-starter-parent-5.0.0</tag>
+		<tag>HEAD</tag>
 	</scm>
 
 	<developers>
@@ -52,11 +52,12 @@
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<java.version>17</java.version>
+		<java.version>21</java.version>
 		<apache-shiro.version>2.1.0</apache-shiro.version>
-		<wicket.version>10.8.0</wicket.version>
-		<wicketstuff.version>10.8.0</wicketstuff.version>
-		<wicket-webjars.version>4.0.14</wicket-webjars.version>
+		<wicket.version>11.1.0</wicket.version>
+		<wicketstuff.version>11.1.0</wicketstuff.version>
+		<wicketstuff-legacy.version>10.8.0</wicketstuff-legacy.version>
+		<wicket-webjars.version>5.0.1</wicket-webjars.version>
 	</properties>
 
 	<dependencyManagement>
@@ -117,7 +118,7 @@
 			<dependency>
 				<groupId>org.wicketstuff</groupId>
 				<artifactId>wicketstuff-htmlcompressor</artifactId>
-				<version>${wicketstuff.version}</version>
+				<version>${wicketstuff-legacy.version}</version>
 			</dependency>
 			<dependency> <!-- required for the wicketstuff-htmlcompressor -->
 				<groupId>com.yahoo.platform.yui</groupId>
@@ -152,12 +153,12 @@
 			<dependency>
 				<groupId>org.wicketstuff.htmlvalidator</groupId>
 				<artifactId>wicketstuff-htmlvalidator</artifactId>
-				<version>${wicketstuff.version}</version>
+				<version>${wicketstuff-legacy.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>org.wicketstuff</groupId>
 				<artifactId>wicketstuff-jamon</artifactId>
-				<version>${wicketstuff.version}</version>
+				<version>${wicketstuff-legacy.version}</version>
 			</dependency>
 
 			<!-- Wicket other dependencies -->

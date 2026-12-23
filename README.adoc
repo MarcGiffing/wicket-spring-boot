@@ -2,6 +2,8 @@
 
 Current release version:
 
+* 6.0.0-SNAPSHOT - http://wicket.apache.org/[Wicket 11.1] with Spring Boot 4.0.x (requires Java 21)
+* 5.0.x - http://wicket.apache.org/[Wicket 10.8] with Spring Boot 4.0.x
 * 4.1.x - http://wicket.apache.org/[Wicket 10.6] with Spring Boot 3.5.x - Branch master
 * 4.0.x - http://wicket.apache.org/[Wicket 10.0] with Spring Boot 3.2.x - Branch master
 
@@ -566,6 +568,8 @@ wicket.stuff.annotationscan.packagename=
 [[extension-wicketstuff-htmlcompressor]]
 === Wicketstuff - htmlcompressor
 
+NOTE: WicketStuff htmlcompressor has no Wicket 11 release and is not supported with the 6.x starter.
+
 See https://github.com/wicketstuff/core/wiki/Htmlcompressor[documentation]
 
 [source,xml]
@@ -788,6 +792,8 @@ wicket.stuff.datastore.redis.shutdown-timeout-unit=minutes
 
 [[extension-wicketstuff-jamon]]
 === Wicketstuff - JAMon
+
+NOTE: WicketStuff JAMon has no Wicket 11 release and is not supported with the 6.x starter.
 
 Used to monitor page requests. Provides a statistic page.
 
