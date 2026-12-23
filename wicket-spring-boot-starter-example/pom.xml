@@ -96,10 +96,6 @@
             <artifactId>jakarta.xml.bind-api</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.wicketstuff</groupId>
-            <artifactId>wicketstuff-serializer-fast2</artifactId>
-        </dependency>
-        <dependency>
             <groupId>de.agilecoders.wicket</groupId>
             <artifactId>jquery-selectors</artifactId>
             <version>${jquery-selectors.version}</version>
@@ -111,14 +107,6 @@
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.wicketstuff</groupId>
-            <artifactId>wicketstuff-restannotations</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.wicketstuff</groupId>
-            <artifactId>wicketstuff-restannotations-json</artifactId>
         </dependency>
         <!-- Test dependencies -->
         <dependency>

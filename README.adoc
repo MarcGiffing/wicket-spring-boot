@@ -601,6 +601,8 @@ wicket.core.serializer.deflated.enabled=false # has to be explicit enabled. defl
 [[extension-wicketstuff-serializer-fast2]]
 === Wicketstuff - serializer-fast2
 
+NOTE: The Fast2 serializer requires reflective access to JDK internals and fails on Java 21 with the default JVM settings.
+
 See https://github.com/wicketstuff/core/wiki/FastSerializer2[documentation]
 
 [source,xml]
@@ -638,6 +640,8 @@ wicket.stuff.serializer.fast2.enabled=true
 
 [[extension-wicketstuff-restannotations]]
 === Wicketstuff - restannotations
+
+NOTE: The WicketStuff package scanner does not support Spring Boot executable-jar URLs.
 
 See https://github.com/wicketstuff/core/tree/master/wicketstuff-restannotations-parent[documentation]
 
