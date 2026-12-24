@@ -272,27 +272,6 @@ wicket:
         enabled: true
         component-use-check: true
         development-utilities-enabled: true
-  stuff:
-    htmlcompressor:
-      enabled: false
-      features:
-        removeComments: false
-        removeMultiSpaces: false
-        removeIntertagSpaces: false
-        removeQuotes: false
-        compressJavaScript: false
-        compressCss: false
-        simpleDoctype: false
-        removeScriptAttributes: false
-        removeStyleAttributes: false
-        removeLinkAttributes: false
-        removeFormAttributes: false
-        removeInputAttributes: false
-        simpleBooleanAttributes: false
-        removeJavaScriptProtocol: false
-        removeHttpProtocol: false
-        removeHttpsProtocol: false
-        preserveLineBreaks: false
   external:
     development:
       devutils:
@@ -345,7 +324,6 @@ may require an external dependency or is using Wickets core features. See sectio
 *** <<extension-beanvalidation>>
 *** <<extension-core-csrf-prevention>>
 *** <<extension-webjars>>
-*** <<extension-wicketstuff-htmlcompressor>>
 *** <<extension-wicketstuff-annotationscan>>
 *** <<extension-core-serializer-deflated>>
 *** <<extension-wicketstuff-serializer-fast2>>
@@ -563,31 +541,6 @@ See https://github.com/wicketstuff/core/wiki/Annotation[documentation]
 ----
 wicket.stuff.annotationscan.enabled=true
 wicket.stuff.annotationscan.packagename=
-----
-
-[[extension-wicketstuff-htmlcompressor]]
-=== Wicketstuff - htmlcompressor
-
-NOTE: WicketStuff htmlcompressor has no Wicket 11 release and is not supported with the 6.x starter.
-
-See https://github.com/wicketstuff/core/wiki/Htmlcompressor[documentation]
-
-[source,xml]
-----
-<dependency>
-  <groupId>org.wicketstuff</groupId>
-  <artifactId>wicketstuff-htmlcompressor</artifactId>
-</dependency>
-<dependency>
-  <groupId>com.yahoo.platform.yui</groupId>
-  <artifactId>yuicompressor</artifactId>
-</dependency>
-----
-
-[source,properties]
-----
-wicket.stuff.htmlcompressor.enabled=true
-wicket.stuff.htmlcompressor.features.*=
 ----
 
 [[extension-core-serializer-deflated]]
