@@ -1,9 +1,9 @@
 package com.giffing.wicket.spring.boot.example.web;
 
+import com.giffing.wicket.spring.boot.example.web.pages.websocket.ChatPage;
 import com.giffing.wicket.spring.boot.starter.app.verifier.WicketDependencyVersionChecker;
 import com.giffing.wicket.spring.boot.starter.web.config.WicketWebInitializerConfig;
 import com.giffing.wicket.spring.boot.starter.web.servlet.websocket.WebSocketWicketWebInitializer;
-import com.giffing.wicket.spring.boot.example.web.pages.websocket.ChatPage;
 import org.apache.wicket.Application;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.protocol.ws.javax.JavaxWebSocketFilter;
@@ -35,6 +35,6 @@ public class Wicket11IntTest extends WicketBaseIntTest {
         getTester().assertRenderedPage(ChatPage.class);
         getTester().assertComponent("notificationToast", WebMarkupContainer.class);
         assertTrue(getTester().getLastResponseAsString().contains("chat-toast-progress"));
-        assertTrue(getTester().getLastResponseAsString().contains("bootstrap"));
+        assertTrue(getTester().getLastResponseAsString().contains("bootstrap/5.3.9/dist/js/bootstrap"));
     }
 }
