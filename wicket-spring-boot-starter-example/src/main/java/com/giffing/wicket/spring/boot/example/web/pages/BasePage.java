@@ -1,9 +1,6 @@
 package com.giffing.wicket.spring.boot.example.web.pages;
 
 import com.giffing.wicket.spring.boot.example.web.assets.base.CustomStylesCssRessourceReference;
-import com.giffing.wicket.spring.boot.example.web.general.notify.NotyJSReference;
-import com.giffing.wicket.spring.boot.example.web.general.notify.NotyPackagedJSReference;
-import com.giffing.wicket.spring.boot.example.web.general.notify.NotyThemeBootstrapJSReference;
 import de.agilecoders.wicket.core.markup.html.bootstrap.block.Code;
 import de.agilecoders.wicket.core.markup.html.bootstrap.form.FormGroup;
 import de.agilecoders.wicket.core.markup.html.bootstrap.html.IeEdgeMetaTag;
@@ -15,7 +12,6 @@ import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
-import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.markup.head.filter.HeaderResponseContainer;
 import org.apache.wicket.markup.html.GenericWebPage;
 import org.apache.wicket.markup.html.form.FormComponent;
@@ -52,10 +48,6 @@ public class BasePage extends GenericWebPage<Void> {
 
         response.render(CssHeaderItem.forReference(CustomStylesCssRessourceReference.INSTANCE));
         response.render(CssHeaderItem.forReference(FontAwesome7CssReference.instance()));
-        response.render(JavaScriptHeaderItem.forReference(NotyJSReference.INSTANCE));
-        response.render(JavaScriptHeaderItem.forReference(NotyPackagedJSReference.INSTANCE));
-        response.render(JavaScriptHeaderItem.forReference(NotyThemeBootstrapJSReference.INSTANCE));
-
         if (!getRequest().getRequestParameters().getParameterValue("bootlint").isNull()) {
             response.render(BootlintHeaderItem.INSTANCE);
         }

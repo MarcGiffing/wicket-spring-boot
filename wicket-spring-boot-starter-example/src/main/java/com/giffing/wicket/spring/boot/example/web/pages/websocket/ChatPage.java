@@ -6,14 +6,17 @@ import com.giffing.wicket.spring.boot.example.web.pages.websocket.events.Custome
 import com.giffing.wicket.spring.boot.example.web.pages.websocket.events.JoinChatEvent;
 import com.giffing.wicket.spring.boot.example.web.pages.websocket.events.LeftChatEvent;
 import com.giffing.wicket.spring.boot.starter.web.servlet.websocket.WebSocketMessageBroadcaster;
-import de.agilecoders.wicket.jquery.JQuery;
+import de.agilecoders.wicket.core.markup.html.references.BootstrapJavaScriptReference;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
+import org.apache.wicket.markup.head.JavaScriptHeaderItem;
+import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.DropDownChoice;
@@ -56,11 +59,29 @@ public class ChatPage extends BaseAuthenticatedPage {
 
     private DropDownChoice<String> participantChoice;
 
+    private WebMarkupContainer notificationToast;
+
+    private Label notificationMessage;
+
+    private Model<String> notificationClass;
+
     public ChatPage(PageParameters pageParameters) {
         super(pageParameters);
         add(new FeedbackPanel("feedback").setOutputMarkupId(true));
+        addNotificationToast();
         addWebsocketBehaviour();
         addChatForm();
+    }
+
+    private void addNotificationToast() {
+        notificationClass = Model.of("toast text-bg-success border-0");
+        notificationToast = new WebMarkupContainer("notificationToast");
+        notificationToast.setMarkupId("chatNotificationToast");
+        notificationToast.setOutputMarkupId(true);
+        notificationToast.add(AttributeModifier.replace("class", notificationClass));
+        notificationMessage = new Label("notificationMessage", Model.of(""));
+        notificationToast.add(notificationMessage);
+        add(notificationToast);
     }
 
     private void addChatForm() {
@@ -124,23 +145,31 @@ public class ChatPage extends BaseAuthenticatedPage {
                     handler.add(chatMessageContainer);
                 }
                 if (message instanceof JoinChatEvent event) {
-                    var notifyStatus = "success";
-                    var notifyMessage = "%s joined the chat".formatted(event.getUsername());
-                    addNotifyMessage(handler, notifyStatus, notifyMessage);
+                    showNotification(handler, "success", "%s joined the chat".formatted(event.getUsername()));
                     handler.add(participantChoice);
                 }
                 if (message instanceof LeftChatEvent event) {
-                    String notifyStatus = "warning";
-                    String notifyMessage = "%s left the chat".formatted(event.getUsername());
-                    addNotifyMessage(handler, notifyStatus, notifyMessage);
+                    showNotification(handler, "warning", "%s left the chat".formatted(event.getUsername()));
                     handler.add(participantChoice);
                 }
             }
 
-            private void addNotifyMessage(WebSocketRequestHandler handler, String notifyStatus, String notifyMessage) {
-                handler.appendJavaScript(JQuery
-                        .plain("noty({text: '%s', type: '%s', timeout: '5000', progressbar: true});"
-                                .formatted(notifyMessage, notifyStatus)));
+            private void showNotification(WebSocketRequestHandler handler, String status, String text) {
+                notificationClass.setObject("toast text-bg-" + status + " border-0");
+                notificationMessage.setDefaultModelObject(text);
+                handler.add(notificationToast);
+                handler.appendJavaScript("""
+                        const toastElement = document.getElementById('chatNotificationToast');
+                        const toast = bootstrap.Toast.getOrCreateInstance(toastElement, {delay: 5000});
+                        const progress = toastElement.querySelector('.chat-toast-progress');
+                        progress.style.transition = 'none';
+                        progress.style.transform = 'scaleX(1)';
+                        requestAnimationFrame(() => {
+                            progress.style.transition = 'transform 5000ms linear';
+                            progress.style.transform = 'scaleX(0)';
+                        });
+                        toast.show();
+                        """);
             }
 
             @Override
@@ -167,6 +196,7 @@ public class ChatPage extends BaseAuthenticatedPage {
     public void renderHead(IHeaderResponse response) {
         super.renderHead(response);
         response.render(CssHeaderItem.forReference(new PackageResourceReference(ChatPage.class, "ChatPage.css")));
+        response.render(JavaScriptHeaderItem.forReference(BootstrapJavaScriptReference.instance()));
     }
 
 }
