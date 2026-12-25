@@ -157,6 +157,9 @@ public class ChatPage extends BaseAuthenticatedPage {
             private void showNotification(WebSocketRequestHandler handler, String status, String text) {
                 notificationClass.setObject("toast text-bg-" + status + " border-0");
                 notificationMessage.setDefaultModelObject(text);
+                handler.prependJavaScript("""
+                        bootstrap.Toast.getInstance(document.getElementById('chatNotificationToast'))?.dispose();
+                        """);
                 handler.add(notificationToast);
                 handler.appendJavaScript("""
                         const toastElement = document.getElementById('chatNotificationToast');
