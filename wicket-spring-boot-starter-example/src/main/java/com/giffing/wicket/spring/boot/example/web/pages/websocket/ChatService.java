@@ -3,24 +3,21 @@ package com.giffing.wicket.spring.boot.example.web.pages.websocket;
 import com.giffing.wicket.spring.boot.example.web.pages.websocket.events.JoinChatEvent;
 import com.giffing.wicket.spring.boot.example.web.pages.websocket.events.LeftChatEvent;
 import com.giffing.wicket.spring.boot.starter.web.servlet.websocket.WebSocketMessageBroadcaster;
-import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@Component
+@Service
 public class ChatService {
 
-    private final WebSocketMessageBroadcaster broadcaster;
+    @Autowired
+    private WebSocketMessageBroadcaster broadcaster;
 
-
-    private List<ChatParticipant> participants = new ArrayList<>();
-
-    public ChatService(WebSocketMessageBroadcaster broadcaster) {
-        this.broadcaster = broadcaster;
-    }
+    private final List<ChatParticipant> participants = new ArrayList<>();
 
     public Set<String> getParticipants() {
         return participants
@@ -47,7 +44,7 @@ public class ChatService {
                 .stream()
                 .filter(p -> p.getBrowserTabIdentifier().equals(chatParticipant.getBrowserTabIdentifier()))
                 .findAny();
-        chatParticipateToDelete.ifPresent(participant -> participants.remove(participant));
+        chatParticipateToDelete.ifPresent(participants::remove);
 
         var remainingUserSpecificParticipants = participants
                 .stream()
