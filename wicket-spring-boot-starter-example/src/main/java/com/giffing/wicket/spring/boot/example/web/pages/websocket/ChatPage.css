@@ -1,3 +1,11 @@
 ul {
     list-style-type: none;
 }
+
+.chat-toast-progress {
+    height: 3px;
+    background-color: currentColor;
+    opacity: 0.5;
+    transform: scaleX(1);
+    transform-origin: left;
+}

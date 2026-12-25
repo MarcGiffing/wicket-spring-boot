@@ -13,6 +13,15 @@
 		</div>
 	</header>
 	<div class="container">
+		<div class="toast-container position-fixed top-0 end-0 p-3" aria-live="polite" aria-atomic="true">
+			<div wicket:id="notificationToast" class="toast text-bg-success border-0" role="status" data-bs-autohide="true">
+				<div class="d-flex">
+					<div wicket:id="notificationMessage" class="toast-body"></div>
+					<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+				</div>
+				<div class="chat-toast-progress"></div>
+			</div>
+		</div>
 		<!-- Feedback -->
 		<div wicket:id="feedback"></div>
 

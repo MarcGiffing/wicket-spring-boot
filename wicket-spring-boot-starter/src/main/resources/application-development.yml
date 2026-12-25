@@ -16,27 +16,6 @@ wicket:
         development-utilities-enabled: true
       markup:
         strip-wicket-tags: false
-  stuff:
-    htmlcompressor:
-      enabled: false
-      features:
-        removeComments: false
-        removeMultiSpaces: false
-        removeIntertagSpaces: false
-        removeQuotes: false
-        compressJavaScript: false
-        compressCss: false
-        simpleDoctype: false
-        removeScriptAttributes: false
-        removeStyleAttributes: false
-        removeLinkAttributes: false
-        removeFormAttributes: false
-        removeInputAttributes: false
-        simpleBooleanAttributes: false
-        removeJavaScriptProtocol: false
-        removeHttpProtocol: false
-        removeHttpsProtocol: false
-        preserveLineBreaks: false
   external:
     development:
       devutils:

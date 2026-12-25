@@ -1,7 +1,9 @@
 = Wicket autoconfiguration with Spring Boot
 
-Current release version:
+Versions:
 
+* 6.0.0-SNAPSHOT - http://wicket.apache.org/[Wicket 11.1] with Spring Boot 4.2.x (requires Java 21)
+* 5.0.x - http://wicket.apache.org/[Wicket 10.8] with Spring Boot 4.0.x
 * 4.1.x - http://wicket.apache.org/[Wicket 10.6] with Spring Boot 3.5.x - Branch master
 * 4.0.x - http://wicket.apache.org/[Wicket 10.0] with Spring Boot 3.2.x - Branch master
 
@@ -270,27 +272,6 @@ wicket:
         enabled: true
         component-use-check: true
         development-utilities-enabled: true
-  stuff:
-    htmlcompressor:
-      enabled: false
-      features:
-        removeComments: false
-        removeMultiSpaces: false
-        removeIntertagSpaces: false
-        removeQuotes: false
-        compressJavaScript: false
-        compressCss: false
-        simpleDoctype: false
-        removeScriptAttributes: false
-        removeStyleAttributes: false
-        removeLinkAttributes: false
-        removeFormAttributes: false
-        removeInputAttributes: false
-        simpleBooleanAttributes: false
-        removeJavaScriptProtocol: false
-        removeHttpProtocol: false
-        removeHttpsProtocol: false
-        preserveLineBreaks: false
   external:
     development:
       devutils:
@@ -343,7 +324,6 @@ may require an external dependency or is using Wickets core features. See sectio
 *** <<extension-beanvalidation>>
 *** <<extension-core-csrf-prevention>>
 *** <<extension-webjars>>
-*** <<extension-wicketstuff-htmlcompressor>>
 *** <<extension-wicketstuff-annotationscan>>
 *** <<extension-core-serializer-deflated>>
 *** <<extension-wicketstuff-serializer-fast2>>
@@ -354,7 +334,6 @@ may require an external dependency or is using Wickets core features. See sectio
 *** <<extension-datastore-hazelcast>>
 *** <<extension-datastore-memcached>>
 *** <<extension-datastore-redis>>
-*** <<extension-wicketstuff-jamon>>
 
 ** DEVELOPMENT-CONFIGURATIONS
 *** <<extension-general-debugsettings>>
@@ -563,29 +542,6 @@ wicket.stuff.annotationscan.enabled=true
 wicket.stuff.annotationscan.packagename=
 ----
 
-[[extension-wicketstuff-htmlcompressor]]
-=== Wicketstuff - htmlcompressor
-
-See https://github.com/wicketstuff/core/wiki/Htmlcompressor[documentation]
-
-[source,xml]
-----
-<dependency>
-  <groupId>org.wicketstuff</groupId>
-  <artifactId>wicketstuff-htmlcompressor</artifactId>
-</dependency>
-<dependency>
-  <groupId>com.yahoo.platform.yui</groupId>
-  <artifactId>yuicompressor</artifactId>
-</dependency>
-----
-
-[source,properties]
-----
-wicket.stuff.htmlcompressor.enabled=true
-wicket.stuff.htmlcompressor.features.*=
-----
-
 [[extension-core-serializer-deflated]]
 === Core - serializer-deflated
 
@@ -596,6 +552,8 @@ wicket.core.serializer.deflated.enabled=false # has to be explicit enabled. defl
 
 [[extension-wicketstuff-serializer-fast2]]
 === Wicketstuff - serializer-fast2
+
+NOTE: Fast2 uses the FST serialization library, which reflectively accesses JDK internals. On Java 21 this can fail with an `InaccessibleObjectException` under the default JVM settings when Fast2 is initialized or serializes objects. The example project disables Fast2 in its test configuration, so those tests do not verify Fast2 at runtime. If you do not need Fast2, leave it disabled and use Wicket's default serializer. Otherwise, configure the required JVM `--add-opens` options for your deployment; this relaxes Java's module encapsulation.
 
 See https://github.com/wicketstuff/core/wiki/FastSerializer2[documentation]
 
@@ -634,6 +592,8 @@ wicket.stuff.serializer.fast2.enabled=true
 
 [[extension-wicketstuff-restannotations]]
 === Wicketstuff - restannotations
+
+NOTE: The WicketStuff package scanner does not support Spring Boot executable-jar URLs.
 
 See https://github.com/wicketstuff/core/tree/master/wicketstuff-restannotations-parent[documentation]
 
@@ -785,30 +745,6 @@ wicket.stuff.datastore.redis.shutdown-timeout-unit=minutes
 </dependency>
 ----
 
-
-[[extension-wicketstuff-jamon]]
-=== Wicketstuff - JAMon
-
-Used to monitor page requests. Provides a statistic page.
-
-See https://github.com/wicketstuff/core/blob/master/jamon-parent/[Github]
-
-[source,properties]
-----
-wicket.stuff.monitoring.jamon.enabled=true
-wicket.stuff.monitoring.jamon.include-source-name-in-monitor-label=true
-wicket.stuff.monitoring.jamon.mountPage=/monitoring/jamon # the url to which the statistic page is mounted
-----
-
-[source,xml]
-----
-<dependency>
-  <groupId>org.wicketstuff</groupId>
-  <artifactId>wicketstuff-jamon</artifactId>
-</dependency>
-----
-
-NOTE: JAMon includes hazelcast to gather statistics. You may need to disable the datastore hazelcast support: <<extension-datastore-hazelcast>>
 
 [[extension-devutils]]
 === Devutils
