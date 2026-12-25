@@ -2,7 +2,7 @@
 
 Versions:
 
-* 6.0.0-SNAPSHOT - http://wicket.apache.org/[Wicket 11.1] with Spring Boot 4.2.x (requires Java 21)
+* 6.0.0 - http://wicket.apache.org/[Wicket 11.1] with Spring Boot 4.2.x (requires Java 21)
 * 5.0.x - http://wicket.apache.org/[Wicket 10.8] with Spring Boot 4.0.x
 * 4.1.x - http://wicket.apache.org/[Wicket 10.6] with Spring Boot 3.5.x - Branch master
 * 4.0.x - http://wicket.apache.org/[Wicket 10.0] with Spring Boot 3.2.x - Branch master
