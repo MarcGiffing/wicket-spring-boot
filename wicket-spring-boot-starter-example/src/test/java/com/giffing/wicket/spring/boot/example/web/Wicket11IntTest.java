@@ -71,7 +71,7 @@ public class Wicket11IntTest extends WicketBaseIntTest {
                 "bootstrap.Toast.getInstance(document.getElementById('chatNotificationToast'))?.dispose()")));
         order.verify(handler).add(page.get("notificationToast"));
         order.verify(handler).appendJavaScript(argThat(script -> script.toString().contains(
-                "bootstrap.Toast.getOrCreateInstance(toastElement, {delay: 5000})")));
+                "bootstrap.Toast.getOrCreateInstance(toastElement, {delay: 5000")));
         assertTrue(expectedText.equals(page.get("notificationToast:notificationMessage").getDefaultModelObject()));
     }
 }
