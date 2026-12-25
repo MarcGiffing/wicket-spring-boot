@@ -163,7 +163,7 @@ public class ChatPage extends BaseAuthenticatedPage {
                 handler.add(notificationToast);
                 handler.appendJavaScript("""
                         const toastElement = document.getElementById('chatNotificationToast');
-                        const toast = bootstrap.Toast.getOrCreateInstance(toastElement, {delay: 5000});
+                        const toast = bootstrap.Toast.getOrCreateInstance(toastElement, {delay: 5000, animation: false});
                         const progress = toastElement.querySelector('.chat-toast-progress');
                         progress.style.transition = 'none';
                         progress.style.transform = 'scaleX(1)';
