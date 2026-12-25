@@ -145,12 +145,6 @@
 				<artifactId>wicketstuff-htmlvalidator</artifactId>
 				<version>${wicketstuff-legacy.version}</version>
 			</dependency>
-			<dependency>
-				<groupId>org.wicketstuff</groupId>
-				<artifactId>wicketstuff-jamon</artifactId>
-				<version>${wicketstuff-legacy.version}</version>
-			</dependency>
-
 			<!-- Wicket other dependencies -->
 			<dependency>
 				<groupId>org.apache.wicket</groupId>
