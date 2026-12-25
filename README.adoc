@@ -553,7 +553,7 @@ wicket.core.serializer.deflated.enabled=false # has to be explicit enabled. defl
 [[extension-wicketstuff-serializer-fast2]]
 === Wicketstuff - serializer-fast2
 
-NOTE: The Fast2 serializer requires reflective access to JDK internals and fails on Java 21 with the default JVM settings.
+NOTE: Fast2 uses the FST serialization library, which reflectively accesses JDK internals. On Java 21 this can fail with an `InaccessibleObjectException` under the default JVM settings when Fast2 is initialized or serializes objects. The example project disables Fast2 in its test configuration, so those tests do not verify Fast2 at runtime. If you do not need Fast2, leave it disabled and use Wicket's default serializer. Otherwise, configure the required JVM `--add-opens` options for your deployment; this relaxes Java's module encapsulation.
 
 See https://github.com/wicketstuff/core/wiki/FastSerializer2[documentation]
 
